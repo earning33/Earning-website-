@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আর্নিং প্লাটফর্ম - আলটিমেট সিকিউরড সিস্টেম</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #0d0e12; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        .crypto-bg { background: linear-gradient(135deg, #12131a 0%, #0f1016 100%); }
+        .admin-bg { background: linear-gradient(135deg, #0b0f19 0%, #111827 100%); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="flex flex-col justify-center items-center min-h-screen text-white p-0 sm:p-4">
+
+    <div class="w-full max-w-md h-[92vh] sm:h-[860px] crypto-bg rounded-none sm:rounded-3xl shadow-2xl relative flex flex-col overflow-hidden border-0 sm:border-8 border-slate-800">
+        
+        <div id="auth-screen" class="absolute inset-0 bg-slate-950 z-50 flex flex-col justify-center px-6 overflow-y-auto hide-scrollbar">
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-black tracking-wider text-indigo-500 mb-1">TICKBITAI</h1>
+                <p id="auth-subtitle" class="text-xs text-gray-400">অ্যাকাউন্ট তৈরি করে জিতে নিন ১০০ টাকা বোনাস!</p>
+            </div>
+
+            <div id="user-register-form" class="auth-form flex flex-col gap-3.5">
+                <h2 class="text-lg font-bold border-b border-slate-800 pb-1.5 text-indigo-400"><i class="fa-solid fa-user-plus mr-1"></i> ইউজার রেজিস্ট্রেশন</h2>
+                <div>
+                    <label class="text-[11px] text-gray-400 block mb-0.5">মোবাইল নাম্বার</label>
+                    <input type="tel" id="reg-phone" placeholder="017XXXXXXXX" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="text-[11px] text-gray-400 block mb-0.5">পাসওয়ার্ড</label>
+                    <input type="password" id="reg-pass" placeholder="••••••" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="text-[11px] text-gray-400 block mb-0.5">কনফর্ম পাসওয়ার্ড</label>
+                    <input type="password" id="reg-cpass" placeholder="••••••" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-indigo-500">
+                </div>
+                <button onclick="handleUserRegister()" class="bg-indigo-600 hover:bg-indigo-700 py-2.5 rounded-xl font-bold text-xs transition mt-1">অ্যাকাউন্ট খুলুন</button>
+                <p class="text-[11px] text-center text-gray-500">আগে থেকেই অ্যাকাউন্ট আছে? <span onclick="showAuthForm('user-login')" class="text-indigo-400 cursor-pointer underline">লগইন করুন</span></p>
+                <div class="border-t border-slate-900 pt-3 text-center">
+                    <span onclick="showAuthForm('admin-login')" class="text-[11px] text-red-400/80 hover:text-red-400 cursor-pointer font-bold"><i class="fa-solid fa-user-shield mr-1"></i> এডমিন প্যানেল পোর্টাল</span>
+                </div>
+            </div>
+
+            <div id="user-login-form" class="auth-form flex flex-col gap-3.5 hidden">
+                <h2 class="text-lg font-bold border-b border-slate-800 pb-1.5 text-indigo-400"><i class="fa-solid fa-right-to-bracket"></i> ইউজার লগইন</h2>
+                <div>
+                    <label class="text-[11px] text-gray-400 block mb-0.5">মোবাইল নাম্বার</label>
+                    <input type="tel" id="login-phone" placeholder="017XXXXXXXX" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="text-[11px] text-gray-400 block mb-0.5">পাসওয়ার্ড</label>
+                    <input type="password" id="login-pass" placeholder="••••••" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-indigo-500">
+                </div>
+                <button onclick="handleUserLogin()" class="bg-indigo-600 hover:bg-indigo-700 py-2.5 rounded-xl font-bold text-xs transition mt-1">লগইন</button>
+                <p class="text-[11px] text-center text-gray-500">নতুন অ্যাকাউন্ট প্রয়োজন? <span onclick="showAuthForm('user-register')" class="text-indigo-400 cursor-pointer underline">রেজিস্ট্রেশন করুন</span></p>
+                <div class="border-t border-slate-900 pt-3 text-center">
+                    <span onclick="showAuthForm('admin-login')" class="text-[11px] text-red-400/80 hover:text-red-400 cursor-pointer font-bold"><i class="fa-solid fa-user-shield mr-1"></i> এডমিন প্যানেল পোর্টাল</span>
+                </div>
+            </div>
+
+            <div id="admin-register-form" class="auth-form flex flex-col gap-3.5 hidden">
+                <div class="bg-red-950/40 border border-red-900/50 p-3 rounded-xl mb-1 text-center">
+                    <p class="text-xs text-red-400 font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> ওয়ান-টাইম রেজিস্ট্রেশন এলার্ট</p>
+                    <p class="text-[10px] text-gray-400 mt-0.5">সিস্টেমে যে প্রথম অ্যাকাউন্ট খুলবে সেই একমাত্র পার্মানেন্ট এডমিন হবে। এরপর থেকে রেজিস্ট্রেশন চিরতরে ব্লক হয়ে যাবে।</p>
+                </div>
+                <h2 class="text-md font-bold border-b border-red-900/40 pb-1.5 text-red-400"><i class="fa-solid fa-user-shield mr-1"></i> প্রথমবার এডমিন সেটআপ</h2>
+                <div>
+                    <label class="text-[11px] text-gray-400 block mb-0.5">...এডমিন ইউজারনেম / আইডি</label>
+                    <input type="text" id="admin-reg-user" placeholder="admin_username" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-red-500">
+                </div>
+                <div>
+                    <label class="text-[11px] text-gray-400 block mb-0.5">...এডমিন সিক্রেট পাসওয়ার্ড</label>
+                    <input type="password" id="admin-reg-pass" placeholder="••••••" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-red-500">
+                </div>
+                <button onclick="handleAdminRegister()" class="bg-red-600 hover:bg-red-700 py-2.5 rounded-xl font-bold text-xs transition mt-1">মাস্টার এডমিন অ্যাকাউন্ট তৈরি করুন</button>
+                <div class="border-t border-slate-900 pt-3 text-center">
+                    <span onclick="showAuthForm('admin-login')" class="text-[11px] text-red-400 cursor-pointer font-bold">ইতিমধ্যেই এডমিন অ্যাকাউন্ট থাকলে এখানে লগইন করুন</span>
+                </div>
+            </div>
+
+            <div id="admin-login-form" class="auth-form flex flex-col gap-3.5 hidden">
+                <h2 class="text-lg font-bold border-b border-red-900/40 pb-1.5 text-red-400"><i class="fa-solid fa-lock mr-1"></i> সিকিউরড এডমিন লগইন</h2>
+                <div>
+                    <label class="text-[11px] text-gray-400 block mb-0.5">এডমিন ইউজারনেম</label>
+                    <input type="text" id="admin-login-user" placeholder="Enter Admin ID" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-red-500">
+                </div>
+                <div>
+                    <label class="text-[11px] text-gray-400 block mb-0.5">পাসওয়ার্ড</label>
+                    <input type="password" id="admin-login-pass" placeholder="••••••" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-red-500">
+                </div>
+                <button onclick="handleAdminLogin()" class="bg-red-600 hover:bg-red-700 py-2.5 rounded-xl font-bold text-xs transition mt-1">ভেরিফাই এবং লগইন</button>
+                <p id="admin-reg-toggle-text" class="text-[11px] text-center text-gray-500">প্রথমবার রান করছেন? <span onclick="showAuthForm('admin-register')" class="text-red-400 cursor-pointer underline font-bold">রেজিস্ট্রেশন করুন</span></p>
+                <div class="border-t border-slate-900 pt-3 text-center">
+                    <span onclick="showAuthForm('user-login')" class="text-[11px] text-indigo-400 cursor-pointer font-bold"><i class="fa-solid fa-user mr-1"></i> সাধারণ ইউজার লগইন পেজে ফিরুন</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="user-website-view" class="flex-1 flex flex-col h-full hidden">
+            <div class="p-4 flex flex-col gap-3 bg-gradient-to-b from-indigo-950/40 to-transparent">
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-400 text-xs font-bold"><i class="fa-solid fa-wallet text-indigo-400 mr-1"></i> আর্নিং ড্যাশবোর্ড</span>
+                    <h1 class="text-base font-black tracking-wider text-indigo-400">TICKBITAI</h1>
+                    <button onclick="handleLogout()" class="text-red-400 hover:text-red-500 text-xs font-bold"><i class="fa-solid fa-right-from-bracket"></i> লগআউট</button>
+                </div>
+
+                <div class="flex justify-between items-center mt-1">
+                    <div class="flex items-center gap-3">
+                        <div id="user-avatar" class="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-white border-2 border-indigo-400">U</div>
+                        <div>
+                            <h2 id="header-phone" class="font-bold text-sm tracking-wide">017XXXXXXXX</h2>
+                            <p class="text-[11px] text-emerald-400 font-semibold"><i class="fa-solid fa-circle-notch animate-spin mr-1"></i> AI মাইনিং চালু আছে</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span id="header-plan-badge" class="text-[11px] bg-indigo-600/30 text-indigo-400 px-2 py-1 rounded font-bold border border-indigo-500/20">ফ্রি প্ল্যান</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 mt-1 items-center bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                    <div>
+                        <p class="text-[11px] text-gray-400">মোট ব্যালেন্স</p>
+                        <p id="main-balance" class="text-lg font-black text-green-400">৳100.00</p>
+                    </div>
+                    <div class="text-right">
+                        <button onclick="openWithdrawModal()" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold py-2 px-4 rounded-lg shadow transition">
+                            <i class="fa-solid fa-arrow-turn-up rotate-90 mr-1"></i> উইথড্র
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="user-content-area" class="flex-1 overflow-y-auto px-4 pb-24 hide-scrollbar">
+                
+                <div id="user-admin-notice" class="bg-indigo-900/70 border border-indigo-500/60 p-3 rounded-xl mb-3 hidden flex justify-between items-start backdrop-blur-sm">
+                    <div class="flex-1 text-xs pr-2">
+                        <p class="font-bold text-amber-400 flex items-center gap-1"><i class="fa-solid fa-bell animate-bounce"></i> এডমিন থেকে নোটিশ বার্তা:</p>
+                        <p id="user-notice-text" class="text-gray-200 mt-1.5 leading-relaxed font-medium"></p>
+                    </div>
+                    <button onclick="clearUserNotice()" class="text-gray-400 hover:text-white text-base font-bold bg-slate-950/40 px-1.5 py-0.5 rounded-md leading-none">×</button>
+                </div>
+
+                <div id="tab-home" class="tab-content flex flex-col gap-4 py-2">
+                    <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/50 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                        <p class="text-[11px] text-indigo-400 uppercase tracking-wider font-bold">লাইভ মাইনিং প্রফিট</p>
+                        <h3 id="live-profit" class="text-2xl font-black mt-1 text-white tracking-tight">৳0.00000</h3>
+                        <div class="flex gap-2 mt-3 items-center">
+                            <button onclick="claimProfit()" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs py-2 px-4 rounded-xl shadow transition transform active:scale-95">
+                                <i class="fa-solid fa-wallet mr-1"></i> প্রফিট ক্লেম করুন
+                            </button>
+                            <div class="bg-slate-800/60 rounded-lg px-2.5 py-1.5 text-[11px] text-gray-400">
+                                <i class="fa-solid fa-gauge text-indigo-400 mr-1"></i> স্পিড: <span id="speed-text">৳1.00/ঘণ্টা</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/90 border border-indigo-950 p-3.5 rounded-2xl shadow-md">
+                        <h4 class="text-xs font-bold text-red-400 uppercase tracking-wider mb-2.5 flex items-center gap-1">
+                            <i class="fa-brands fa-youtube text-sm"></i> ইউটিউব ভিডিও দেখে ইনকাম কালেকশন
+                        </h4>
+                        <div id="user-youtube-tasks-box" class="flex flex-col gap-2"></div>
+                    </div>
+
+                    <div class="flex flex-col gap-3">
+                        <h4 class="text-sm font-bold text-indigo-400 border-l-4 border-indigo-500 pl-2">ইনভেস্টমেন্ট প্ল্যানসমূহ</h4>
+                        <div id="plans-container" class="flex flex-col gap-2.5"></div>
+                    </div>
+                </div>
+
+                <div id="tab-history" class="tab-content hidden flex flex-col gap-3 py-2">
+                    <h3 class="text-sm font-bold text-gray-300 mb-1"><i class="fa-solid fa-clock-rotate-left mr-1 text-indigo-400"></i> লেনদেন হিস্টোরি</h3>
+                    <div id="history-list" class="flex flex-col gap-2">
+                        <p id="no-history" class="text-xs text-gray-500 text-center py-4">এখনো কোনো লেনদেন হিস্টোরি নেই।</p>
+                    </div>
+                </div>
+
+                <div id="tab-referrals" class="tab-content hidden flex flex-col gap-4 py-2">
+                    <h3 class="text-sm font-bold text-gray-300 mb-1"><i class="fa-solid fa-users mr-1 text-indigo-400"></i> রেফারেল প্যানেল</h3>
+                    <div class="bg-gradient-to-br from-indigo-950/60 to-slate-900 border border-slate-800 rounded-xl p-4">
+                        <p class="text-xs text-gray-400 text-center">আপনার ফ্রেন্ডদের ইনভাইট করে বোনাস পান</p>
+                        <div class="flex gap-2 mt-3">
+                            <input type="text" id="referral-link-field" readonly value="https://earningplatform.com/join?ref=user" class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs flex-1 text-gray-400 outline-none select-all">
+                            <button onclick="copyReferralLink()" class="bg-indigo-600 px-3 rounded-lg text-xs font-bold hover:bg-indigo-700 transition">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-profile" class="tab-content hidden flex flex-col gap-4 py-2">
+                    <h3 class="text-sm font-bold text-gray-300 mb-1"><i class="fa-solid fa-user mr-1 text-indigo-400"></i> প্রোফাইল অ্যাকাউন্ট তথ্য</h3>
+                    <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex flex-col gap-3 text-xs">
+                        <div class="flex justify-between border-b border-slate-800/60 pb-2"><span class="text-gray-400">মোবাইল নাম্বার:</span><span id="prof-phone" class="font-bold text-white">017XXXXXXXX</span></div>
+                        <div class="flex justify-between border-b border-slate-800/60 pb-2"><span class="text-gray-400">মোট কারেন্ট ব্যালেন্স:</span><span id="prof-balance" class="font-bold text-green-400">৳100.00</span></div>
+                        <div class="flex justify-between border-b border-slate-800/60 pb-2"><span class="text-gray-400">বর্তমান রানিং প্ল্যান:</span><span id="prof-plan" class="font-bold text-indigo-400">ফ্রি প্ল্যান</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute bottom-0 left-0 right-0 bg-slate-950/95 border-t border-slate-900 grid grid-cols-4 py-2 text-center backdrop-blur-md z-30">
+                <button onclick="switchUserTab('home', this)" class="u-nav-btn text-indigo-400 flex flex-col items-center justify-center gap-1"><i class="fa-solid fa-house text-sm"></i><span class="text-[9px]">হোম</span></button>
+                <button onclick="switchUserTab('history', this)" class="u-nav-btn text-gray-500 flex flex-col items-center justify-center gap-1"><i class="fa-solid fa-clock-rotate-left text-sm"></i><span class="text-[9px]">হিস্টোরি</span></button>
+                <button onclick="switchUserTab('referrals', this)" class="u-nav-btn text-gray-500 flex flex-col items-center justify-center gap-1"><i class="fa-solid fa-users text-sm"></i><span class="text-[9px]">রেফারেল</span></button>
+                <button onclick="switchUserTab('profile', this)" class="u-nav-btn text-gray-500 flex flex-col items-center justify-center gap-1"><i class="fa-solid fa-user text-sm"></i><span class="text-[9px]">প্রোফাইল</span></button>
+            </div>
+        </div>
+
+        <div id="admin-dashboard-view" class="flex-1 flex flex-col h-full admin-bg hidden">
+            <div class="p-4 bg-slate-900 border-b border-red-900/30 flex justify-between items-center">
+                <div>
+                    <h2 class="text-sm font-black text-red-400 tracking-wide"><i class="fa-solid fa-user-shield mr-1"></i> মাস্টার এডমিন কন্ট্রোল রূম</h2>
+                    <p class="text-[10px] text-gray-400">লগইন আইডি: <span id="active-admin-id" class="text-red-300 font-mono">admin</span></p>
+                </div>
+                <button onclick="handleLogout()" class="bg-red-950 border border-red-800 text-red-400 text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-red-900/40 transition"><i class="fa-solid fa-right-from-bracket"></i> এক্সিট</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-4 py-3 pb-6 flex flex-col gap-4 hide-scrollbar">
+                
+                <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-xl flex flex-col gap-2">
+                    <label class="text-xs text-red-400 font-bold"><i class="fa-solid fa-gear mr-1"></i> গেটওয়ে সেন্ড মানি নম্বর পরিবর্তন</label>
+                    <div class="flex gap-2">
+                        <input type="tel" id="adm-setting-phone" class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs flex-1 text-white outline-none focus:border-red-500">
+                        <button onclick="updateAdminGatewayNumber()" class="bg-red-600 hover:bg-red-700 text-xs px-3 rounded-lg font-bold">Update</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-xl flex flex-col gap-2">
+                    <label class="text-xs text-red-400 font-bold"><i class="fa-solid fa-paper-plane mr-1"></i> ইউজার ইনবক্স নোটিশ এলার্ট পাঠান</label>
+                    <div class="flex flex-col gap-2">
+                        <input type="tel" id="adm-msg-phone" placeholder="ইউজারের মোবাইল নম্বর (01XXXXXXXXX)" class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white outline-none">
+                        <textarea id="adm-msg-text" placeholder="ব্যবহারকারীর প্রোফাইলে প্রদর্শন করার নোটিশ মেসেজটি এখানে লিখুন..." class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white outline-none h-16 resize-none"></textarea>
+                        <button onclick="sendAdminMessage()" class="bg-red-600 hover:bg-red-700 text-xs py-2 rounded-lg font-bold transition"><i class="fa-solid fa-share mr-1"></i> বার্তা সাবমিট করুন</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/80 border border-red-900/20 p-3 rounded-xl flex flex-col gap-2">
+                    <label class="text-xs text-red-400 font-bold"><i class="fa-brands fa-youtube mr-1"></i> ইউটিউব কালেকশন টাস্ক আপডেট</label>
+                    <div class="flex flex-col gap-2">
+                        <input type="text" id="adm-yt-title" placeholder="ভিডিওর শিরোনাম (যেমন: ভিডিও দেখে ৫ টাকা নিন)" class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white outline-none">
+                        <div class="flex gap-2">
+                            <input type="text" id="adm-yt-url" placeholder="https://youtube.com/watch?..." class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs flex-1 text-white outline-none">
+                            <input type="number" id="adm-yt-reward" placeholder="টাকা (যেমন: 5)" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs w-20 text-white outline-none">
+                        </div>
+                        <button onclick="saveYouTubeTaskAdmin()" class="bg-red-600 hover:bg-red-700 text-xs py-2 rounded-lg font-bold transition"><i class="fa-solid fa-plus mr-1"></i> নতুন ইউটিউব টাস্ক যুক্ত করুন</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <h4 class="text-xs font-bold text-amber-400 flex justify-between items-center">
+                        <span><i class="fa-solid fa-money-bill-transfer mr-1"></i> ইনকামিং ডিপোজিট ভেরিফিকেশন</span>
+                        <span id="count-dep" class="bg-amber-500/20 px-1.5 py-0.5 rounded text-[10px]">0</span>
+                    </h4>
+                    <div id="adm-deposit-list" class="flex flex-col gap-2"></div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <h4 class="text-xs font-bold text-emerald-400 flex justify-between items-center">
+                        <span><i class="fa-solid fa-hand-holding-dollar mr-1"></i> পেন্ডিং উইথড্র পেআউট</span>
+                        <span id="count-wit" class="bg-emerald-500/20 px-1.5 py-0.5 rounded text-[10px]">0</span>
+                    </h4>
+                    <div id="adm-withdraw-list" class="flex flex-col gap-2"></div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <h4 class="text-xs font-bold text-slate-300"><i class="fa-solid fa-users-gear mr-1"></i> সিস্টেম ইউজার ডাটাবেজ কন্ট্রোল</h4>
+                    <div id="adm-user-list" class="flex flex-col gap-2 bg-slate-950/40 border border-slate-900 p-2 rounded-xl"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="payment-screen" class="absolute inset-0 bg-slate-950 z-40 hidden flex flex-col p-6">
+            <button onclick="closePaymentScreen()" class="text-gray-400 hover:text-white mb-6 text-xs font-bold"><i class="fa-solid fa-arrow-left mr-1"></i> ফিরে যান</button>
+            <h3 class="text-lg font-bold text-indigo-400 mb-1">প্ল্যান পেমেন্ট গেটওয়ে</h3>
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 mb-4 text-xs flex flex-col gap-2.5">
+                <p class="text-amber-400 font-medium"><i class="fa-solid fa-triangle-exclamation mr-1"></i> নিচে দেওয়া নাম্বারে সঠিকভাবে টাকা সেন্ড মানি করুন:</p>
+                <div class="bg-slate-950 p-2.5 rounded border border-slate-800 flex justify-between items-center">
+                    <span>বিকাশ/নগদ (Send Money):</span>
+                    <span id="gateway-number" class="font-bold text-white text-sm select-all">01796048747</span>
+                </div>
+                <p>প্রদেয় টাকার পরিমাণ: <span id="pay-amount" class="font-bold text-green-400 text-sm">৳0</span></p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">যে নাম্বার থেকে টাকা পাঠিয়েছেন</label>
+                    <input type="tel" id="pay-sender" placeholder="01XXXXXXXXX" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">ট্রানজেকশন আইডি (TrxID)</label>
+                    <input type="text" id="pay-trxid" placeholder="TRX987XYS" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+                </div>
+                <button onclick="submitPaymentRequest()" class="bg-indigo-600 hover:bg-indigo-700 py-3 rounded-lg text-xs font-bold mt-2 transition">পেমেন্ট রিকোয়েস্ট পাঠান</button>
+            </div>
+        </div>
+
+        <div id="withdraw-screen" class="absolute inset-0 bg-slate-950 z-40 hidden flex flex-col p-6">
+            <button onclick="closeWithdrawModal()" class="text-gray-400 hover:text-white mb-6 text-xs font-bold"><i class="fa-solid fa-arrow-left mr-1"></i> বন্ধ করুন</button>
+            <h3 class="text-lg font-bold text-emerald-400 mb-1">টাকা উত্তোলন (Withdraw)</h3>
+            <p class="text-[11px] text-gray-400 mb-4">সর্বনিম্ন উত্তোলন সীমা ৩৫০ টাকা। অ্যাকাউন্ট খোলার পাসওয়ার্ড প্রয়োজন।</p>
+            <div class="flex flex-col gap-3">
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">মোবাইল নাম্বার (বিকাশ/নগদ)</label>
+                    <input type="tel" id="wit-phone" placeholder="01XXXXXXXXX" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">উইথড্র পরিমাণ (Minimum 350)</label>
+                    <input type="number" id="wit-amount" placeholder="350" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">অ্যাকাউন্টের পাসওয়ার্ড নিশ্চিত করুন</label>
+                    <input type="password" id="wit-pass" placeholder="••••••" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+                </div>
+                <button onclick="submitWithdrawalRequest()" class="bg-emerald-600 hover:bg-emerald-700 py-3 rounded-lg text-xs font-bold mt-2 transition">উইথড্র রিকোয়েস্ট সাবমিট করুন</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // Firebase Configuration Setup
+        const firebaseConfig = {
+            apiKey: "AIzaSyAz0ldjgXx8rQdku8MBeT4H3Go5F8ZsQ9k",
+            authDomain: "tikbitai.firebaseapp.com",
+            databaseURL: "https://tikbitai-default-rtdb.firebaseio.com",
+            projectId: "tikbitai",
+            storageBucket: "tikbitai.firebasestorage.app",
+            messagingSenderId: "1039130495280",
+            appId: "1:1039130495280:web:7330a41eddd737b8fda0f5",
+            measurementId: "G-Y3C3JKSRZX"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // URL রেফারেল ডাটা রিডার
+        let urlReferrer = new URLSearchParams(window.location.search).get('ref') || null;
+
+        // Core Synchronous Memory Dynamic State Mapping
+        let db = {
+            users: {},
+            admins: {}, 
+            deposits: [],
+            withdrawals: [],
+            settings: { adminNumber: "01796048747" },
+            youtubeTasks: [],
+            session: localStorage.getItem('adm_session') || null,
+            adminSession: localStorage.getItem('adm_admin_session') || null
+        };
+
+        let localMiningProfit = 0.00;
+        let activeTargetPlanId = null;
+        let activeTargetPrice = 0;
+
+        const plansConfig = [
+            { id: 1, name: "প্ল্যান ১ (সিলভার)", price: 500, rate: 2.50 },
+            { id: 2, name: "প্ল্যান ২ (গোল্ড)", price: 800, rate: 4.50 },
+            { id: 3, name: "প্ল্যান ৩ (ডায়মন্ড)", price: 1000, rate: 6.00 },
+            { id: 4, name: "প্ল্যান ৪ (প্লাটিনাম)", price: 1200, rate: 8.00 },
+            { id: 5, name: "প্ল্যান ৫ (ভিআইপি)", price: 2000, rate: 15.00 }
+        ];
+        const baseFreeRate = 1.00;
+
+        // Firebase Realtime DB Continuous Cloud Synchronization Listeners
+        onValue(ref(database, 'settings'), (snapshot) => {
+            if(snapshot.exists()) db.settings = snapshot.val();
+            evaluateCentralSessionRouter();
+        });
+
+        onValue(ref(database, 'users'), (snapshot) => {
+            db.users = snapshot.val() || {};
+            evaluateCentralSessionRouter();
+        });
+
+        onValue(ref(database, 'admins'), (snapshot) => {
+            db.admins = snapshot.val() || {};
+            evaluateCentralSessionRouter();
+        });
+
+        onValue(ref(database, 'deposits'), (snapshot) => {
+            const data = snapshot.val();
+            db.deposits = data ? Object.values(data) : [];
+            if (db.adminSession) renderAdminControlPanels();
+        });
+
+        onValue(ref(database, 'withdrawals'), (snapshot) => {
+            const data = snapshot.val();
+            db.withdrawals = data ? Object.values(data) : [];
+            if (db.adminSession) renderAdminControlPanels();
+        });
+
+        onValue(ref(database, 'youtubeTasks'), (snapshot) => {
+            const data = snapshot.val();
+            db.youtubeTasks = data ? Object.values(data) : [];
+            if (db.session) renderUserYouTubeTasks();
+        });
+
+        window.onload = function() {
+            evaluateCentralSessionRouter();
+            setInterval(runMiningProcessorLoop, 1000);
+        };
+
+        // UI Session Controller Router
+        function evaluateCentralSessionRouter() {
+            if(db.adminSession && db.admins[db.adminSession]) {
+                document.getElementById('auth-screen').classList.add('hidden');
+                document.getElementById('user-website-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                
+                document.getElementById('active-admin-id').innerText = db.adminSession;
+                document.getElementById('adm-setting-phone').value = db.settings.adminNumber || "01796048747";
+                renderAdminControlPanels();
+                return;
+            }
+
+            if(db.session && db.users[db.session]) {
+                document.getElementById('auth-screen').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.add('hidden');
+                document.getElementById('user-website-view').classList.remove('hidden');
+                
+                document.getElementById('gateway-number').innerText = db.settings.adminNumber || "01796048747";
+                renderUserPlansMatrix();
+                renderUserYouTubeTasks();
+                updateUserDashboardUI();
+                return;
+            }
+
+            document.getElementById('user-website-view').classList.add('hidden');
+            document.getElementById('admin-dashboard-view').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+        }
+
+        // Global DOM Function Pipeline Mappings
+        window.showAuthForm = function(target) {
+            if(target === 'admin-register' && Object.keys(db.admins).length > 0) {
+                alert("⛔ অ্যাক্সেস ডিনাইড! এই সিস্টেমে অলরেডি একজন এডমিন রেজিস্টার্ড আছেন। নতুন এডমিন রেজিস্ট্রেশন করা সম্পূর্ণ ব্লকড!");
+                target = 'admin-login';
+            }
+
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.add('hidden'));
+            const sub = document.getElementById('auth-subtitle');
+            
+            const toggleTextEl = document.getElementById('admin-reg-toggle-text');
+            if(Object.keys(db.admins).length > 0) {
+                if(toggleTextEl) toggleTextEl.innerHTML = `<span class="text-red-500/80 font-bold"><i class="fa-solid fa-user-lock"></i> নতুন রেজিস্ট্রেশন সিকিউরড লকড</span>`;
+            } else {
+                if(toggleTextEl) toggleTextEl.innerHTML = `প্রথমবার রান করছেন? <span onclick="showAuthForm('admin-register')" class="text-red-400 cursor-pointer underline font-bold">রেজিস্ট্রেশন করুন</span>`;
+            }
+
+            if(target === 'user-register') {
+                document.getElementById('user-register-form').classList.remove('hidden');
+                sub.innerText = "অ্যাকাউন্ট তৈরি করে জিতে নিন ১০০ টাকা বোনাস!";
+            } else if(target === 'user-login') {
+                document.getElementById('user-login-form').classList.remove('hidden');
+                sub.innerText = "আপনার অ্যাকাউন্টে লগইন করে মাইনিং ড্যাশবোর্ডে প্রবেশ করুন";
+            } else if(target === 'admin-register') {
+                document.getElementById('admin-register-form').classList.remove('hidden');
+                sub.innerText = "মাস্টার এডমিন ওয়ান-টাইম রেজিস্ট্রেশন পোর্টাল";
+            } else if(target === 'admin-login') {
+                document.getElementById('admin-login-form').classList.remove('hidden');
+                sub.innerText = "শুধুমাত্র অনুমোদিত এডমিন লগইন করতে পারবেন";
+            }
+        };
+
+        window.handleUserRegister = function() {
+            const phone = document.getElementById('reg-phone').value.trim();
+            const pass = document.getElementById('reg-pass').value;
+            const cpass = document.getElementById('reg-cpass').value;
+
+            if(!phone || !pass || !cpass) return alert("সবগুলো তথ্য ইনপুট দিন!");
+            if(pass !== cpass) return alert("পাসওয়ার্ড মিলছে না!");
+            if(db.users[phone]) return alert("এই মোবাইল নম্বর দিয়ে অলরেডি অ্যাকাউন্ট খোলা আছে!");
+
+            set(ref(database, 'users/' + phone), {
+                phone: phone, password: pass, balance: 100.00,
+                activePlan: 0, planStatus: 'active', pendingPlanId: null, history: [],
+                referredBy: urlReferrer // রেফারেল ডাটা স্টোর
+            }).then(() => {
+                db.session = phone; db.adminSession = null;
+                localStorage.setItem('adm_session', phone);
+                localStorage.removeItem('adm_admin_session');
+                alert("রেজিস্ট্রেশন সফল! আপনি ১০০ টাকা বোনাস পেয়েছেন এবং ওয়েবসাইটে ডাইরেক্ট নিয়ে যাওয়া হচ্ছে।");
+                evaluateCentralSessionRouter();
+            });
+        };
+
+        window.handleUserLogin = function() {
+            const phone = document.getElementById('login-phone').value.trim();
+            const pass = document.getElementById('login-pass').value;
+
+            if(!phone || !pass) return alert("মোবাইল নম্বর ও পাসওয়ার্ড টাইপ করুন!");
+            if(!db.users[phone] || db.users[phone].password !== pass) return alert("ভুল মোবাইল নম্বর অথবা পাসওয়ার্ড!");
+
+            db.session = phone; db.adminSession = null;
+            localStorage.setItem('adm_session', phone);
+            localStorage.removeItem('adm_admin_session');
+            evaluateCentralSessionRouter();
+        };
+
+        window.handleAdminRegister = function() {
+            if(Object.keys(db.admins).length > 0) {
+                alert("⛔ সিকিউরিটি লকআউট! অলরেডি একজন এডমিন রেজিস্টার্ড আছেন।");
+                window.showAuthForm('admin-login');
+                return;
+            }
+
+            const user = document.getElementById('admin-reg-user').value.trim();
+            const pass = document.getElementById('admin-reg-pass').value;
+
+            if(!user || !pass) return alert("এডমিন আইডি এবং পাসওয়ার্ড প্রদান করুন!");
+
+            set(ref(database, 'admins/' + user), { username: user, password: pass }).then(() => {
+                db.adminSession = user; db.session = null;
+                localStorage.setItem('adm_admin_session', user);
+                localStorage.removeItem('adm_session');
+                alert("🎉 অভিনন্দম! আপনি সফলভাবে প্রথম মাস্টার এডমিন অ্যাকাউন্ট রেজিস্টার করেছেন। এখন থেকে আপনিই সব নিয়ন্ত্রণ করবেন।");
+                evaluateCentralSessionRouter();
+            });
+        };
+
+        window.handleAdminLogin = function() {
+            const user = document.getElementById('admin-login-user').value.trim();
+            const pass = document.getElementById('admin-login-pass').value;
+
+            if(!user || !pass) return alert("এডমিন আইডি এবং পাসওয়ার্ড প্রদান করুন!");
+            if(!db.admins[user] || db.admins[user].password !== pass) {
+                return alert("ভুল এডমিন ক্রেডেনশিয়ালস!");
+            }
+
+            db.adminSession = user; db.session = null;
+            localStorage.setItem('adm_admin_session', user);
+            localStorage.removeItem('adm_session');
+            evaluateCentralSessionRouter();
+        };
+
+        window.handleLogout = function() {
+            db.session = null; db.adminSession = null;
+            localStorage.removeItem('adm_session');
+            localStorage.removeItem('adm_admin_session');
+            evaluateCentralSessionRouter();
+        };
+
+        // --- ২৪ ঘণ্টা পর পর ২০% প্রফিট ক্যালকুলেটর অটোমেটিক মেকানিজম ---
+        function checkAndProcessDailyPlanEarnings() {
+            if (!db.session || !db.users[db.session]) return;
+            const user = db.users[db.session];
+            
+            if (user.activePlan > 0 && user.planApprovedAt) {
+                const matched = plansConfig.find(p => p.id === user.activePlan);
+                if (!matched) return;
+
+                const lastClaim = user.lastPlanClaimAt || user.planApprovedAt;
+                const msPassed = Date.now() - lastClaim;
+                const checkInterval = 24 * 60 * 60 * 1000; // ২৪ ঘণ্টার মিলিসেকেন্ড
+
+                if (msPassed >= checkInterval) {
+                    const daysToClaim = Math.floor(msPassed / checkInterval);
+                    const dailyReward = matched.price * 0.20; // ২০% প্রফিট রেট
+                    const totalReward = dailyReward * daysToClaim;
+
+                    const newBalance = (user.balance || 0) + totalReward;
+                    const nextClaimAt = lastClaim + (daysToClaim * checkInterval);
+
+                    const d = new Date();
+                    const dateStr = `${d.getDate()}/${d.getMonth()+1} ${d.getHours()}:${d.getMinutes().toString().padStart(2, '0')}`;
+                    const newHistory = user.history ? (Array.isArray(user.history) ? [...user.history] : Object.values(user.history)) : [];
+                    
+                    newHistory.unshift({
+                        note: `প্ল্যান ডেইলি ইনকাম (২০% লাভ)`,
+                        date: dateStr,
+                        value: totalReward
+                    });
+
+                    update(ref(database, 'users/' + db.session), {
+                        balance: newBalance,
+                        lastPlanClaimAt: nextClaimAt,
+                        history: newHistory
+                    });
+                }
+            }
+        }
+
+        // --- USER SYSTEM LAYOUT HANDLERS ---
+        function renderUserYouTubeTasks() {
+            const container = document.getElementById('user-youtube-tasks-box');
+            if(!container) return;
+            container.innerHTML = "";
+
+            if(db.youtubeTasks.length === 0) {
+                container.innerHTML = `<p class="text-[11px] text-gray-500 text-center py-2">বর্তমানে কোনো ইউটিউব ভিডিও কালেকশন উপলব্ধ নেই।</p>`;
+                return;
+            }
+
+            db.youtubeTasks.forEach(task => {
+                const isClaimed = task.claimedUsers && task.claimedUsers[db.session];
+                let actionBtn = "";
+
+                if(isClaimed) {
+                    actionBtn = `<span class="bg-slate-800 text-gray-500 text-[10px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-500"></i> সম্পন্ন</span>`;
+                } else {
+                    actionBtn = `<button onclick="triggerYouTubeTaskExecution(${task.id}, '${task.url}')" class="bg-red-600 hover:bg-red-700 text-white font-bold text-[10px] px-3 py-1.5 rounded-lg transition flex items-center gap-1"><i class="fa-brands fa-youtube"></i> ওপেন করুন</button>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-slate-950/80 border border-slate-900 rounded-xl p-2.5 flex justify-between items-center text-xs";
+                card.innerHTML = `
+                    <div class="flex-1 pr-2">
+                        <p class="font-semibold text-gray-200 line-clamp-1">${task.title}</p>
+                        <p class="text-[10px] text-green-400 font-bold mt-0.5"><i class="fa-solid fa-coins"></i> বোনাস: ৳${task.reward.toFixed(2)}</p>
+                    </div>
+                    <div>${actionBtn}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.triggerYouTubeTaskExecution = function(taskId, url) {
+            const task = db.youtubeTasks.find(t => t.id === taskId);
+            if(!task) return;
+
+            window.open(url, '_blank');
+
+            setTimeout(() => {
+                if(!task.claimedUsers) task.claimedUsers = {};
+                if(task.claimedUsers[db.session]) return;
+
+                const user = db.users[db.session];
+                const newBalance = user.balance + task.reward;
+                const d = new Date();
+                const dateStr = `${d.getDate()}/${d.getMonth()+1} ${d.getHours()}:${d.getMinutes().toString().padStart(2, '0')}`;
+                const newHistory = user.history ? (Array.isArray(user.history) ? [...user.history] : Object.values(user.history)) : [];
+                newHistory.unshift({ note: `ইউটিউব কালেকশন বোনাস`, date: dateStr, value: task.reward });
+
+                update(ref(database, 'users/' + db.session), { balance: newBalance, history: newHistory });
+                set(ref(database, `youtubeTasks/${taskId}/claimedUsers/${db.session}`), true).then(() => {
+                    alert(`🎉 সফলভাবে টাস্ক কমপ্লিট হয়েছে! আপনার ব্যালেন্সে ৳${task.reward.toFixed(2)} যোগ করা হয়েছে।`);
+                });
+            }, 2500); 
+        };
+
+        function renderUserPlansMatrix() {
+            const user = db.users[db.session]; if(!user) return;
+            const container = document.getElementById('plans-container'); container.innerHTML = "";
+
+            plansConfig.forEach(p => {
+                let btnHtml = "";
+                if(user.activePlan === p.id && user.planStatus === 'active') {
+                    btnHtml = `<button class="bg-green-600 text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-not-allowed" disabled>চলমান</button>`;
+                } else if(user.pendingPlanId === p.id && user.planStatus === 'pending') {
+                    btnHtml = `<button class="bg-amber-600 text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-not-allowed" disabled>পেন্ডিং</button>`;
+                } else {
+                    btnHtml = `<button onclick="openPaymentGateway(${p.id}, ${p.price})" class="bg-indigo-600 text-[11px] font-bold px-3 py-1.5 rounded-lg hover:bg-indigo-700 transition">অ্যাক্টিভ</button>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 flex justify-between items-center";
+                card.innerHTML = `<div><h5 class="text-xs font-bold text-white">${p.name}</h5><p class="text-[11px] text-gray-400 mt-0.5">মূল্য: ৳${p.price} | আয়: ৳${p.rate.toFixed(2)}/ঘণ্টা</p></div>${btnHtml}`;
+                container.appendChild(card);
+            });
+        }
+
+        function updateUserDashboardUI() {
+            // ২০% ডেইলি অটো আর্নিং রান চেক
+            checkAndProcessDailyPlanEarnings();
+
+            const user = db.users[db.session]; if(!user) return;
+            document.getElementById('header-phone').innerText = user.phone;
+            document.getElementById('prof-phone').innerText = user.phone;
+            document.getElementById('user-avatar').innerText = user.phone.substring(0,3);
+            document.getElementById('main-balance').innerText = "৳" + user.balance.toFixed(2);
+            document.getElementById('prof-balance').innerText = "৳" + user.balance.toFixed(2);
+
+            // ডাইনামিক লাইভ রেফারেল লিংক সেটআপ
+            const baseWebUrl = window.location.origin + window.location.pathname;
+            document.getElementById('referral-link-field').value = `${baseWebUrl}?ref=${user.phone}`;
+
+            // এডমিন কাস্টম নোটিশ এলার্ট ট্রিগার
+            const noticeBox = document.getElementById('user-admin-notice');
+            const noticeText = document.getElementById('user-notice-text');
+            if (user.adminMessage) {
+                noticeBox.classList.remove('hidden');
+                noticeText.innerText = user.adminMessage;
+            } else {
+                noticeBox.classList.add('hidden');
+            }
+
+            let currentRate = baseFreeRate; let currentPlanTitle = "ফ্রি প্ল্যান";
+            if(user.activePlan > 0) {
+                const matched = plansConfig.find(p => p.id === user.activePlan);
+                if(matched) { currentRate = matched.rate; currentPlanTitle = matched.name; }
+            }
+            document.getElementById('header-plan-badge').innerText = currentPlanTitle;
+            document.getElementById('prof-plan').innerText = currentPlanTitle + (user.planStatus === 'pending' ? ' (পেন্ডিং)' : ' (সক্রিয়)');
+            document.getElementById('speed-text').innerText = "৳" + currentRate.toFixed(2) + "/ঘণ্টা";
+
+            const list = document.getElementById('history-list'); list.innerHTML = "";
+            const safeHistory = user.history ? (Array.isArray(user.history) ? user.history : Object.values(user.history)) : [];
+            
+            if(safeHistory.length === 0) {
+                document.getElementById('no-history').classList.remove('hidden');
+            } else {
+                document.getElementById('no-history').classList.add('hidden');
+                safeHistory.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = "bg-slate-900/60 border border-slate-800 p-3 rounded-xl flex justify-between items-center text-xs";
+                    row.innerHTML = `<div><p class="font-bold text-gray-200">${item.note}</p><p class="text-[10px] text-gray-500">${item.date}</p></div>
+                                     <span class="font-bold ${item.value > 0 ? 'text-green-400' : 'text-red-400'}">${item.value > 0 ? '+' : ''}৳${item.value.toFixed(2)}</span>`;
+                    list.appendChild(row);
+                });
+            }
+        }
+
+        window.clearUserNotice = function() {
+            update(ref(database, 'users/' + db.session), { adminMessage: null });
+        };
+
+        window.copyReferralLink = function() {
+            const copyText = document.getElementById('referral-link-field');
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value);
+            alert("আপনার রেফারেল লিংকটি কপি হয়েছে!");
+        };
+
+        function runMiningProcessorLoop() {
+            if(!db.session || !db.users[db.session]) return;
+            const user = db.users[db.session];
+            let currentHourlyRate = baseFreeRate;
+            if(user.activePlan > 0) {
+                const matched = plansConfig.find(p => p.id === user.activePlan);
+                if(matched) currentHourlyRate = matched.rate;
+            }
+            localMiningProfit += (currentHourlyRate / 3600);
+            const liveProfitEl = document.getElementById('live-profit');
+            if(liveProfitEl) liveProfitEl.innerText = "৳" + localMiningProfit.toFixed(5);
+        }
+
+        window.claimProfit = function() {
+            if(localMiningProfit < 0.05) return alert("মাইনিং প্রফিট আরেকটু জমা হতে দিন!");
+            const user = db.users[db.session]; 
+            const newBalance = user.balance + localMiningProfit;
+            const d = new Date(); const dateStr = `${d.getDate()}/${d.getMonth()+1} ${d.getHours()}:${d.getMinutes().toString().padStart(2, '0')}`;
+            const newHistory = user.history ? (Array.isArray(user.history) ? [...user.history] : Object.values(user.history)) : [];
+            newHistory.unshift({ note: "মাইনিং প্রফিট ক্লেম", date: dateStr, value: localMiningProfit });
+            
+            update(ref(database, 'users/' + db.session), { balance: newBalance, history: newHistory }).then(() => {
+                localMiningProfit = 0.00; 
+                updateUserDashboardUI();
+            });
+        };
+
+        window.switchUserTab = function(tabName, element) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+            document.querySelectorAll('.u-nav-btn').forEach(b => { b.classList.remove('text-indigo-400'); b.classList.add('text-gray-500'); });
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+            element.classList.remove('text-gray-500'); element.classList.add('text-indigo-400');
+            updateUserDashboardUI();
+        };
+
+        window.openPaymentGateway = function(planId, price) {
+            activeTargetPlanId = planId; activeTargetPrice = price;
+            document.getElementById('pay-amount').innerText = "৳" + price;
+            document.getElementById('payment-screen').classList.remove('hidden');
+        };
+        window.closePaymentScreen = function() { document.getElementById('payment-screen').classList.add('hidden'); };
+
+        window.submitPaymentRequest = function() {
+            const sender = document.getElementById('pay-sender').value.trim();
+            const trx = document.getElementById('pay-trxid').value.trim();
+            if(!sender || !trx) return alert("অনুগ্রহ করে প্রেরক নম্বর এবং TrxID প্রদান করুন!");
+
+            const depositId = Date.now();
+            update(ref(database, 'users/' + db.session), { planStatus: 'pending', pendingPlanId: activeTargetPlanId });
+            set(ref(database, 'deposits/' + depositId), { 
+                id: depositId, phone: db.session, planId: activeTargetPlanId, price: activeTargetPrice, 
+                sender: sender, trxid: trx, status: 'pending', date: new Date().toLocaleDateString() 
+            }).then(() => {
+                closePaymentScreen();
+                renderUserPlansMatrix();
+                updateUserDashboardUI();
+                alert("আপনার পেমেন্ট রিকোয়েস্ট জমা হয়েছে! এডমিন যাচাই করে প্ল্যান চালু করে দেবে।");
+            });
+        };
+
+        window.openWithdrawModal = function() { document.getElementById('withdraw-screen').classList.remove('hidden'); };
+        window.closeWithdrawModal = function() { document.getElementById('withdraw-screen').classList.add('hidden'); };
+
+        window.submitWithdrawalRequest = function() {
+            const phone = document.getElementById('wit-phone').value.trim();
+            const amt = parseFloat(document.getElementById('wit-amount').value);
+            const pass = document.getElementById('wit-pass').value; const user = db.users[db.session];
+
+            if(!phone || !amt || !pass) return alert("সবগুলো ঘর পূরণ করুন!");
+            if(amt < 350) return alert("সর্বনিম্ন উত্তোলন সীমা ৩৫০ টাকা!");
+            if(amt > user.balance) return alert("পর্যাপ্ত টাকা নেই!");
+            if(pass !== user.password) return alert("ভুল পাসওয়ার্ড!");
+
+            const withdrawalId = Date.now();
+            const newBalance = user.balance - amt; // সাথে সাথে সমপরিমাণ টাকা প্রোফাইল থেকে কাটবে
+            const d = new Date(); const dateStr = `${d.getDate()}/${d.getMonth()+1} ${d.getHours()}:${d.getMinutes().toString().padStart(2, '0')}`;
+            const newHistory = user.history ? (Array.isArray(user.history) ? [...user.history] : Object.values(user.history)) : [];
+            
+            // উইথড্র হিস্ট্রি হিসেবে সফলভাবে সেভ ও পরবর্তীতে ভিউ সুবিধা
+            newHistory.unshift({ note: `উইথড্র আবেদন (${phone})`, date: dateStr, value: -amt });
+
+            update(ref(database, 'users/' + db.session), { balance: newBalance, history: newHistory });
+            set(ref(database, 'withdrawals/' + withdrawalId), { 
+                id: withdrawalId, phone: db.session, targetPhone: phone, amount: amt, status: 'pending', date: dateStr 
+            }).then(() => {
+                closeWithdrawModal(); 
+                updateUserDashboardUI(); 
+                alert("আপনার উইথড্র আবেদনটি সফলভাবে সাবমিট হয়েছে এবং ব্যালেন্স কেটে নেওয়া হয়েছে।");
+            });
+        };
+
+        // =================================================================
+        // ==================== ADMIN FORWARD SYSTEM PORTS =================
+        // =================================================================
+        window.updateAdminGatewayNumber = function() {
+            const num = document.getElementById('adm-setting-phone').value.trim();
+            if(!num) return alert("একটি বৈধ মোবাইল নম্বর দিন!");
+            update(ref(database, 'settings'), { adminNumber: num }).then(() => {
+                alert("পেমেন্ট গেটওয়ে নম্বর আপডেট হয়েছে!");
+            });
+        };
+
+        window.sendAdminMessage = function() {
+            const targetPhone = document.getElementById('adm-msg-phone').value.trim();
+            const msgText = document.getElementById('adm-msg-text').value.trim();
+
+            if(!targetPhone || !msgText) return alert("ইউজার নম্বর এবং বার্তার টেক্সট দুটোই পূরণ করুন!");
+            if(!db.users[targetPhone]) return alert("এই নম্বরের কোনো ইউজার ডাটাবেজে পাওয়া যায়নি!");
+
+            update(ref(database, 'users/' + targetPhone), { adminMessage: msgText }).then(() => {
+                alert(`সফলভাবে ইউজার (${targetPhone}) এর প্রোফাইলে এলার্ট নোটিশ পাঠানো হয়েছে!`);
+                document.getElementById('adm-msg-text').value = "";
+            });
+        };
+
+        window.saveYouTubeTaskAdmin = function() {
+            const title = document.getElementById('adm-yt-title').value.trim();
+            const url = document.getElementById('adm-yt-url').value.trim();
+            const reward = parseFloat(document.getElementById('adm-yt-reward').value);
+
+            if(!title || !url || isNaN(reward)) return alert("টাস্কের সব তথ্য সঠিকভাবে টাইপ করুন!");
+
+            const taskId = Date.now();
+            set(ref(database, 'youtubeTasks/' + taskId), { id: taskId, title: title, url: url, reward: reward, claimedUsers: {} }).then(() => {
+                alert("সফলভাবে নতুন ইউটিউব ইনকাম টাস্ক পাবলিক করা হয়েছে!");
+                document.getElementById('adm-yt-title').value = "";
+                document.getElementById('adm-yt-url').value = "";
+                document.getElementById('adm-yt-reward').value = "";
+            });
+        };
+
+        function renderAdminControlPanels() {
+            // Render Deposits
+            const depList = document.getElementById('adm-deposit-list'); depList.innerHTML = "";
+            let dCount = 0;
+            db.deposits.forEach(d => {
+                if(d.status !== 'pending') return; dCount++;
+                const matched = plansConfig.find(p => p.id === d.planId);
+                const n = document.createElement('div');
+                n.className = "bg-slate-900 border border-amber-500/30 p-2.5 rounded-xl flex flex-col gap-1 text-xs";
+                n.innerHTML = `<div class="flex justify-between font-bold"><span>ইউজার: ${d.phone}</span><span class="text-amber-400">৳${d.price}</span></div>
+                    <div class="text-[11px] text-gray-400">প্ল্যান: ${matched ? matched.name : 'Unknown'}</div>
+                    <div class="bg-slate-950 p-1.5 rounded border border-slate-800 text-[11px]">
+                        <div>প্রেরক: <span class="text-indigo-400 font-bold">${d.sender}</span></div>
+                        <div>TrxID: <span class="text-green-400 font-mono font-bold">${d.trxid}</span></div>
+                    </div>
+                    <div class="flex gap-2 justify-end mt-1"><button onclick="approveDeposit(${d.id})" class="bg-emerald-600 px-2 py-1 rounded text-[10px]">Approve</button><button onclick="rejectDeposit(${d.id})" class="bg-red-600 px-2 py-1 rounded text-[10px]">Reject</button></div>`;
+                depList.appendChild(n);
+            });
+            document.getElementById('count-dep').innerText = dCount;
+            if(dCount === 0) depList.innerHTML = `<p class="text-[11px] text-gray-600 text-center py-1">কোনো পেন্ডিং ডিপোজিট নেই।</p>`;
+
+            // Render Withdrawals
+            const witList = document.getElementById('adm-withdraw-list'); witList.innerHTML = "";
+            let wCount = 0;
+            db.withdrawals.forEach(w => {
+                if(w.status !== 'pending') return; wCount++;
+                const n = document.createElement('div');
+                n.className = "bg-slate-900 border border-emerald-500/30 p-2.5 rounded-xl flex flex-col gap-1 text-xs";
+                n.innerHTML = `<div class="flex justify-between font-bold"><span>ইউজার: ${w.phone}</span><span class="text-emerald-400">৳${w.amount}</span></div>
+                    <div class="text-[11px]">টার্গেট নম্বর: <span class="text-white font-bold underline select-all">${w.targetPhone}</span></div>
+                    <div class="flex gap-2 justify-end mt-1"><button onclick="approveWithdrawal(${w.id})" class="bg-emerald-600 px-2 py-1 rounded text-[10px]">Approve Paid</button><button onclick="rejectWithdrawal(${w.id})" class="bg-red-600 px-2 py-1 rounded text-[10px]">Reject</button></div>`;
+                witList.appendChild(n);
+            });
+            document.getElementById('count-wit').innerText = wCount;
+            if(wCount === 0) witList.innerHTML = `<p class="text-[11px] text-gray-600 text-center py-1">কোনো পেন্ডিং উইথড্র নেই।</p>`;
+
+            // Dynamic System Multi-User Database Controls Loop
+            const userList = document.getElementById('adm-user-list'); userList.innerHTML = "";
+            Object.keys(db.users).forEach(phone => {
+                const u = db.users[phone]; const matched = plansConfig.find(p => p.id === u.activePlan);
+                const n = document.createElement('div'); n.className = "border-b border-slate-900 pb-2 last:border-0 pt-2 flex justify-between items-center text-[11px]";
+                n.innerHTML = `<div><p class="font-bold text-white">${u.phone} (${matched ? matched.name : 'ফ্রি'})</p><p class="text-gray-500">পাসওয়ার্ড: ${u.password}</p></div>
+                    <div class="text-right flex flex-col items-end gap-1"><span class="text-green-400 font-bold">৳${parseFloat(u.balance).toFixed(2)}</span><button onclick="modifyUserBalanceAdmin('${u.phone}')" class="text-[9px] bg-slate-800 text-indigo-400 px-1 py-0.5 rounded border border-slate-700">Edit Bal</button></div>`;
+                userList.appendChild(n);
+            });
+        }
+
+        window.approveDeposit = function(id) {
+            const dep = db.deposits.find(d => d.id === id); if(!dep) return;
+            const u = db.users[dep.phone];
+            if(u) {
+                const newHistory = u.history ? (Array.isArray(u.history) ? [...u.history] : Object.values(u.history)) : [];
+                newHistory.unshift({ note: "প্ল্যান অ্যাক্টিভেশন সফল", date: new Date().toLocaleDateString(), value: 0 });
+                
+                // ৫% রেফারেল কমিশন ক্যালকুলেটর মেকানিজম
+                if (u.referredBy && db.users[u.referredBy]) {
+                    const refUser = db.users[u.referredBy];
+                    const refCommission = dep.price * 0.05; // ৫% প্রফিট বোনাস
+                    const refHistory = refUser.history ? (Array.isArray(refUser.history) ? [...refUser.history] : Object.values(refUser.history)) : [];
+                    
+                    refHistory.unshift({
+                        note: `রেফারেল ডাউনলাইন প্ল্যান কমিশন (${dep.phone})`,
+                        date: new Date().toLocaleDateString(),
+                        value: refCommission
+                    });
+
+                    update(ref(database, 'users/' + u.referredBy), {
+                        balance: (refUser.balance || 0) + refCommission,
+                        history: refHistory
+                    });
+                }
+
+                update(ref(database, 'users/' + dep.phone), { 
+                    activePlan: dep.planId, 
+                    planStatus: 'active', 
+                    pendingPlanId: null, 
+                    history: newHistory,
+                    planApprovedAt: Date.now(), // ২৪ ঘণ্টার প্রথম কাউন্টডাউন শুরু ট্র্যাকিং টাইমস্ট্যাম্প
+                    lastPlanClaimAt: Date.now()
+                });
+            }
+            update(ref(database, 'deposits/' + id), { status: 'approved' }).then(() => alert("ডিপোজিট অ্যাপ্রুভড!"));
+        };
+
+        window.rejectDeposit = function(id) {
+            const dep = db.deposits.find(d => d.id === id); if(!dep) return;
+            update(ref(database, 'users/' + dep.phone), { planStatus: 'active', pendingPlanId: null });
+            update(ref(database, 'deposits/' + id), { status: 'rejected' }).then(() => alert("ডিপোজিট রিজেক্টেড।"));
+        };
+
+        window.approveWithdrawal = function(id) {
+            update(ref(database, 'withdrawals/' + id), { status: 'approved' }).then(() => alert("উইথড্র পেইড মার্ক করা হয়েছে!"));
+        };
+
+        window.rejectWithdrawal = function(id) {
+            const wit = db.withdrawals.find(w => w.id === id); if(!wit) return;
+            const u = db.users[wit.phone];
+            if(u) {
+                const newHistory = u.history ? (Array.isArray(u.history) ? [...u.history] : Object.values(u.history)) : [];
+                newHistory.unshift({ note: "উইথড্র বাতিল (রিফান্ড)", date: new Date().toLocaleDateString(), value: wit.amount });
+                update(ref(database, 'users/' + wit.phone), { balance: u.balance + wit.amount, history: newHistory });
+            }
+            update(ref(database, 'withdrawals/' + id), { status: 'rejected' }).then(() => alert("উইথড্র রিজেক্ট ও রিফান্ড করা হয়েছে।"));
+        };
+
+        window.modifyUserBalanceAdmin = function(phone) {
+            const u = db.users[phone]; if(!u) return;
+            const newBal = prompt(`নতুন ব্যালেন্স (BDT):`, u.balance); if(newBal === null || newBal === "") return;
+            const parsed = parseFloat(newBal); if(isNaN(parsed)) return alert("সঠিক সংখ্যা দিন!");
+            update(ref(database, 'users/' + phone), { balance: parsed }).then(() => alert("ব্যালেন্স আপডেটেড!"));
+        };
+    </script>
+</body>
+</html>
