@@ -797,16 +797,19 @@
             if(amt > user.balance) return alert("পর্যাপ্ত টাকা নেই!");
             if(pass !== user.password) return alert("ভুল পাসওয়ার্ড!");
 
-            const withdrawald = Date.now();
-const newbalance = user.balance - amt;
-const d = new Date(); 
-const dateStr = `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} ${d.getHours()}:${d.getMinutes()}:${d.getSeconds()}`;
-const newHistory = user.history ? (Array.isArray(user.history) ? [...user.history] : Object.values(user.history)) : [];
-newHistory.unshift({ note: `উইথড্র আবেদন (${phone})`, date: dateStr, value: -amt });
+            const withdrawalId = Date.now();
+            const newBalance = user.balance - amt; // সাথে সাথে সমপরিমাণ টাকা প্রোফাইল থেকে কাটবে
+            const d = new Date(); const dateStr = `${d.getDate()}/${d.getMonth()+1} ${d.getHours()}:${d.getMinutes().toString().padStart(2, '0')}`;
+            const newHistory = user.history ? (Array.isArray(user.history) ? [...user.history] : Object.values(user.history)) : [];
+            
+            // উইথড্র হিস্ট্রি হিসেবে সফলভাবে সেভ ও পরবর্তীতে ভিউ সুবিধা
+            newHistory.unshift({ note: `উইথড্র আবেদন (${phone})`, date: dateStr, value: -amt });
 
-update(database, 'users/' + db.session, { balance: newBalance, history: newHistory }).then(() => {
-    // পরবর্তী কাজগুলো এখানে হবে
-});
+            update(ref(database, 'users/' + db.session), { balance: newBalance, history: newHistory });
+            set(ref(database, 'withdrawals/' + withdrawalId), { 
+                id: withdrawalId, phone: db.session, targetPhone: phone, amount: amt, status: 'pending', date: dateStr 
+            }).then(() => {
+                closeWithdrawModal(); 
 
                 updateUserDashboardUI(); 
                 alert("আপনার উইথড্র আবেদনটি সফলভাবে সাবমিট হয়েছে এবং ব্যালেন্স কেটে নেওয়া হয়েছে।");
